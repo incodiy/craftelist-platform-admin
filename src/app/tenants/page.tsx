@@ -1,4 +1,5 @@
 import { StatusBadge, SurfaceCard } from "@craftelist/ui/primitives";
+import { TenantsManager } from "@/features/tenants/TenantsManager";
 
 export default function AdminTenantsPage() {
   return (
@@ -7,15 +8,13 @@ export default function AdminTenantsPage() {
         <div>
           <h1 className="text-2xl font-bold">Manajemen Tenant & Override</h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Kontrol status TRIAL, ACTIVE, GRACE_PERIOD, SUSPENDED, serta mode INTERNAL_COMPED.
+            Pantau status langganan bakery dan terapkan override INTERNAL_COMPED dengan audit log.
           </p>
         </div>
-        <StatusBadge label="A-01" tone="warning" />
+        <StatusBadge label="A-01" tone="success" />
       </header>
       <SurfaceCard>
-        <p className="font-mono text-xs text-[var(--text-muted)]">
-          GET /api/v1/admin/tenants · PATCH /api/v1/admin/tenants/&#123;tenant_id&#125;/subscription-override
-        </p>
+        <TenantsManager />
       </SurfaceCard>
     </section>
   );

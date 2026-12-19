@@ -1,4 +1,5 @@
 import { StatusBadge, SurfaceCard } from "@craftelist/ui/primitives";
+import { PlansManager } from "@/features/plans/PlansManager";
 
 export default function AdminPlansPage() {
   return (
@@ -13,9 +14,7 @@ export default function AdminPlansPage() {
         <StatusBadge label="PRD-F-03" tone="info" />
       </header>
       <SurfaceCard>
-        <p className="font-mono text-xs text-[var(--text-muted)]">
-          GET / POST /api/v1/admin/plans
-        </p>
+        <PlansManager />
       </SurfaceCard>
     </section>
   );
