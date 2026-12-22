@@ -2,6 +2,7 @@
 
 import { ThemeToggle } from "@craftelist/ui/primitives";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 const NAV_ITEMS = [
@@ -10,6 +11,19 @@ const NAV_ITEMS = [
 ];
 
 export function PlatformShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
+  if (pathname === "/login") {
+    return (
+      <div className="relative flex min-h-screen flex-col items-center justify-center p-6">
+        <div className="absolute right-6 top-6">
+          <ThemeToggle />
+        </div>
+        <main className="w-full max-w-md">{children}</main>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="w-full border-b border-[var(--border)] bg-[var(--surface)] p-4 md:w-60 md:border-b-0 md:border-r">
