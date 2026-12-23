@@ -1,3 +1,28 @@
 @import "tailwindcss";
 @import "@craftelist/ui/styles/design-tokens.css";
 @source "../../../craftelist-ui/src";
+@source "../../../../../packages/cavable/dist";
+@source "../../../../../packages/cavaform/dist";
+@source "../../../../../packages/cavadia/dist";
+@source "../../../../../packages/cavagate/dist";
+@source "../../../../../packages/cavaloc/dist";
+@source "../../../../../packages/cavains/dist";
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary-foreground: var(--primary-fg);
+  --color-accent-foreground: var(--on-accent);
+  --color-muted: var(--surface-elevated);
+  --color-muted-foreground: var(--text-muted);
+  --color-secondary: var(--surface-elevated);
+  --color-secondary-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #FFFFFF;
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+}
