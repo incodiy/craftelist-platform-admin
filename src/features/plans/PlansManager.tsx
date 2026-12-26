@@ -26,6 +26,8 @@ interface PlanItem {
   is_active: boolean;
 }
 
+type FeedbackState = { kind: "success" | "error"; text: string } | null;
+
 export function PlansManager() {
   const qc = useQueryClient();
   const { accessToken, hydrate } = usePlatformSessionStore();
@@ -40,7 +42,7 @@ export function PlansManager() {
   const [maxTx, setMaxTx] = useState("5000");
   const [monthlyPrice, setMonthlyPrice] = useState("99000");
   const [annualPrice, setAnnualPrice] = useState("990000");
-  const [formMsg, setFormMsg] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackState>(null);
 
   const plansQuery = useQuery({
     queryKey: ["admin", "plans", accessToken],
@@ -69,15 +71,19 @@ export function PlansManager() {
     onSuccess: () => {
       setCode("");
       setName("");
-      setFormMsg("Paket langganan berhasil dibuat.");
+      setFeedback({ kind: "success", text: "Paket langganan berhasil dibuat." });
       void qc.invalidateQueries({ queryKey: ["admin", "plans"] });
     },
-    onError: (err) => setFormMsg(err instanceof Error ? err.message : "Gagal membuat paket."),
+    onError: (err) =>
+      setFeedback({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Gagal membuat paket.",
+      }),
   });
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setFormMsg(null);
+    setFeedback(null);
     createPlan.mutate();
   }
 
@@ -97,20 +103,53 @@ export function PlansManager() {
     );
   }
 
+  const inputCls =
+    "min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none";
+
   return (
     <div className="space-y-4">
       <SurfaceCard className="space-y-3">
         <h2 className="text-lg font-semibold">Tambah Paket Baru</h2>
-        {formMsg ? <p className="text-xs text-[var(--text-muted)]">{formMsg}</p> : null}
-        <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-4">
-          <input required placeholder="Kode (STARTER)" value={code} onChange={(e) => setCode(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required placeholder="Nama Paket" value={name} onChange={(e) => setName(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required type="number" min={0} placeholder="Max Outlet" value={maxOutlets} onChange={(e) => setMaxOutlets(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required type="number" min={0} placeholder="Max Staf" value={maxUsers} onChange={(e) => setMaxUsers(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required type="number" min={0} placeholder="Max Tx/Bln" value={maxTx} onChange={(e) => setMaxTx(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required placeholder="Harga Bulanan" value={monthlyPrice} onChange={(e) => setMonthlyPrice(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <input required placeholder="Harga Tahunan" value={annualPrice} onChange={(e) => setAnnualPrice(e.target.value)} className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm" />
-          <ActionButton type="submit" disabled={createPlan.isPending}>
+        {feedback ? (
+          <p
+            role={feedback.kind === "error" ? "alert" : "status"}
+            className={`text-xs font-medium ${
+              feedback.kind === "error" ? "text-[var(--danger-fg)]" : "text-[var(--success-fg)]"
+            }`}
+          >
+            {feedback.text}
+          </p>
+        ) : null}
+        <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-4 md:items-end">
+          <div className="space-y-1">
+            <label htmlFor="plan-code" className="block text-[11px] font-semibold text-[var(--text-muted)]">Kode Paket</label>
+            <input id="plan-code" required placeholder="STARTER" value={code} onChange={(e) => setCode(e.target.value)} className={`${inputCls} font-mono uppercase`} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-name" className="block text-[11px] font-semibold text-[var(--text-muted)]">Nama Paket</label>
+            <input id="plan-name" required placeholder="Starter Bakery" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-outlets" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Outlet (0=∞)</label>
+            <input id="plan-outlets" required type="number" min={0} value={maxOutlets} onChange={(e) => setMaxOutlets(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-users" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Staf (0=∞)</label>
+            <input id="plan-users" required type="number" min={0} value={maxUsers} onChange={(e) => setMaxUsers(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-tx" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Tx/Bln (0=∞)</label>
+            <input id="plan-tx" required type="number" min={0} value={maxTx} onChange={(e) => setMaxTx(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-monthly" className="block text-[11px] font-semibold text-[var(--text-muted)]">Harga Bulanan (Rp)</label>
+            <input id="plan-monthly" required value={monthlyPrice} onChange={(e) => setMonthlyPrice(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="plan-annual" className="block text-[11px] font-semibold text-[var(--text-muted)]">Harga Tahunan (Rp)</label>
+            <input id="plan-annual" required value={annualPrice} onChange={(e) => setAnnualPrice(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
+          </div>
+          <ActionButton type="submit" disabled={createPlan.isPending} className="min-h-10">
             {createPlan.isPending ? "Menyimpan..." : "Simpan Paket"}
           </ActionButton>
         </form>
@@ -131,8 +170,8 @@ export function PlansManager() {
                 <StatusBadge label={plan.code} tone={plan.is_active ? "success" : "neutral"} />
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                Kuota: {plan.max_outlets === 0 ? "Unlimited" : plan.max_outlets} outlet ·{" "}
-                {plan.max_users === 0 ? "Unlimited" : plan.max_users} staf
+                Kuota: <span className="font-mono tabular-nums">{plan.max_outlets === 0 ? "Unlimited" : plan.max_outlets}</span> outlet ·{" "}
+                <span className="font-mono tabular-nums">{plan.max_users === 0 ? "Unlimited" : plan.max_users}</span> staf
               </p>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[var(--text-muted)]">Bulanan</span>
