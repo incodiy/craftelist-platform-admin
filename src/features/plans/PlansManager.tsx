@@ -1,8 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   ActionButton,
   EmptyState,
@@ -22,28 +22,15 @@ interface PlanItem {
   name: string;
   max_outlets: number;
   max_users: number;
+  max_monthly_transactions: number;
   monthly_price: string;
   annual_price: string;
   is_active: boolean;
 }
 
-type FeedbackState = { kind: "success" | "error"; text: string } | null;
-
 export function PlansManager() {
-  const qc = useQueryClient();
   const { accessToken, hydrate } = usePlatformSessionStore();
-  useEffect(() => {
-    hydrate();
-  }, [hydrate]);
-
-  const [code, setCode] = useState("");
-  const [name, setName] = useState("");
-  const [maxOutlets, setMaxOutlets] = useState("3");
-  const [maxUsers, setMaxUsers] = useState("10");
-  const [maxTx, setMaxTx] = useState("5000");
-  const [monthlyPrice, setMonthlyPrice] = useState("99000");
-  const [annualPrice, setAnnualPrice] = useState("990000");
-  const [feedback, setFeedback] = useState<FeedbackState>(null);
+  useEffect(() => { hydrate(); }, [hydrate]);
   const [selectedPlan, setSelectedPlan] = useState<PlanItem | null>(null);
 
   const plansQuery = useQuery({
@@ -51,46 +38,6 @@ export function PlansManager() {
     queryFn: () => platformRequest<PlanItem[]>("/admin/plans", { method: "GET" }, accessToken),
     enabled: Boolean(accessToken),
   });
-
-  const createPlan = useMutation({
-    mutationFn: () =>
-      platformRequest<PlanItem>(
-        "/admin/plans",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            code: code.trim().toUpperCase(),
-            name: name.trim(),
-            max_outlets: Number(maxOutlets),
-            max_users: Number(maxUsers),
-            max_monthly_transactions: Number(maxTx),
-            monthly_price: monthlyPrice,
-            annual_price: annualPrice,
-          }),
-        },
-        accessToken,
-      ),
-    onSuccess: () => {
-      setCode("");
-      setName("");
-      setFeedback({
-        kind: "success",
-        text: "Paket langganan berhasil dibuat beserta entitlement default.",
-      });
-      void qc.invalidateQueries({ queryKey: ["admin", "plans"] });
-    },
-    onError: (err) =>
-      setFeedback({
-        kind: "error",
-        text: err instanceof Error ? err.message : "Gagal membuat paket.",
-      }),
-  });
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setFeedback(null);
-    createPlan.mutate();
-  }
 
   if (!accessToken) {
     return (
@@ -108,57 +55,19 @@ export function PlansManager() {
     );
   }
 
-  const inputCls =
-    "min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none";
-
   return (
     <div className="space-y-4">
-      <SurfaceCard className="space-y-3">
-        <h2 className="text-lg font-semibold">Tambah Paket Baru</h2>
-        {feedback ? (
-          <p
-            role={feedback.kind === "error" ? "alert" : "status"}
-            className={`text-xs font-medium ${
-              feedback.kind === "error" ? "text-[var(--danger-fg)]" : "text-[var(--success-fg)]"
-            }`}
-          >
-            {feedback.text}
-          </p>
-        ) : null}
-        <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-4 md:items-end">
-          <div className="space-y-1">
-            <label htmlFor="plan-code" className="block text-[11px] font-semibold text-[var(--text-muted)]">Kode Paket</label>
-            <input id="plan-code" required placeholder="STARTER" value={code} onChange={(e) => setCode(e.target.value)} className={`${inputCls} font-mono uppercase`} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-name" className="block text-[11px] font-semibold text-[var(--text-muted)]">Nama Paket</label>
-            <input id="plan-name" required placeholder="Starter Bakery" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-outlets" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Outlet (0=∞)</label>
-            <input id="plan-outlets" required type="number" min={0} value={maxOutlets} onChange={(e) => setMaxOutlets(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-users" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Staf (0=∞)</label>
-            <input id="plan-users" required type="number" min={0} value={maxUsers} onChange={(e) => setMaxUsers(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-tx" className="block text-[11px] font-semibold text-[var(--text-muted)]">Maks Tx/Bln (0=∞)</label>
-            <input id="plan-tx" required type="number" min={0} value={maxTx} onChange={(e) => setMaxTx(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-monthly" className="block text-[11px] font-semibold text-[var(--text-muted)]">Harga Bulanan (Rp)</label>
-            <input id="plan-monthly" required value={monthlyPrice} onChange={(e) => setMonthlyPrice(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="plan-annual" className="block text-[11px] font-semibold text-[var(--text-muted)]">Harga Tahunan (Rp)</label>
-            <input id="plan-annual" required value={annualPrice} onChange={(e) => setAnnualPrice(e.target.value)} className={`${inputCls} font-mono tabular-nums`} />
-          </div>
-          <ActionButton type="submit" disabled={createPlan.isPending} className="min-h-10">
-            {createPlan.isPending ? "Menyimpan..." : "Simpan Paket"}
-          </ActionButton>
-        </form>
-      </SurfaceCard>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[var(--text-muted)]">
+          Kelola harga resmi, kuota outlet/staf, status aktif, dan matriks modul setiap paket SaaS.
+        </p>
+        <Link
+          href="/plans/create"
+          className="inline-flex min-h-10 items-center rounded-xl bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] hover:opacity-90"
+        >
+          + Tambah Paket Baru
+        </Link>
+      </div>
 
       {selectedPlan ? (
         <PlanEntitlementMatrix
@@ -175,18 +84,19 @@ export function PlansManager() {
       ) : plansQuery.isError ? (
         <ErrorState message={plansQuery.error.message} onRetry={() => void plansQuery.refetch()} />
       ) : !plansQuery.data?.data.length ? (
-        <EmptyState title="Belum ada paket langganan" description="Tambahkan paket pertama melalui formulir di atas." />
+        <EmptyState title="Belum ada paket langganan" description="Tambahkan paket pertama melalui tombol + Tambah Paket Baru." />
       ) : (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {plansQuery.data.data.map((plan) => (
-            <SurfaceCard key={plan.id} className="space-y-2">
+            <SurfaceCard key={plan.id} className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold">{plan.name}</h3>
-                <StatusBadge label={plan.code} tone={plan.is_active ? "success" : "neutral"} />
+                <StatusBadge label={plan.is_active ? plan.code : `${plan.code} (Nonaktif)`} tone={plan.is_active ? "success" : "neutral"} />
               </div>
               <p className="text-xs text-[var(--text-muted)]">
-                Kuota: <span className="font-mono tabular-nums">{plan.max_outlets === 0 ? "Unlimited" : plan.max_outlets}</span> outlet ·{" "}
-                <span className="font-mono tabular-nums">{plan.max_users === 0 ? "Unlimited" : plan.max_users}</span> staf
+                Kuota: <span className="font-mono tabular-nums">{plan.max_outlets === 0 ? "∞" : plan.max_outlets}</span> outlet ·{" "}
+                <span className="font-mono tabular-nums">{plan.max_users === 0 ? "∞" : plan.max_users}</span> staf ·{" "}
+                <span className="font-mono tabular-nums">{plan.max_monthly_transactions === 0 ? "∞" : plan.max_monthly_transactions}</span> tx/bln
               </p>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[var(--text-muted)]">Bulanan</span>
@@ -196,13 +106,19 @@ export function PlansManager() {
                 <span className="text-[var(--text-muted)]">Tahunan</span>
                 <MoneyText value={plan.annual_price} />
               </div>
-              <div className="pt-2">
+              <div className="flex gap-2 pt-2">
+                <Link
+                  href={`/plans/${plan.id}/edit`}
+                  className="inline-flex min-h-9 flex-1 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-elevated)]"
+                >
+                  Edit Paket
+                </Link>
                 <ActionButton
                   variant={selectedPlan?.id === plan.id ? "primary" : "secondary"}
-                  className="w-full"
+                  className="min-h-9 flex-1"
                   onClick={() => setSelectedPlan(selectedPlan?.id === plan.id ? null : plan)}
                 >
-                  {selectedPlan?.id === plan.id ? "Menutup Matriks Modul" : "Kelola Modul & Tier"}
+                  {selectedPlan?.id === plan.id ? "Tutup Modul" : "Modul & Tier"}
                 </ActionButton>
               </div>
             </SurfaceCard>

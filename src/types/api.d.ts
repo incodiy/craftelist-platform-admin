@@ -243,6 +243,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Memperbarui paket langganan SaaS (anti-silent-reset) */
+        patch: operations["adminUpdatePlan"];
+        trace?: never;
+    };
     "/admin/tenants": {
         parameters: {
             query?: never;
@@ -286,6 +303,1022 @@ export interface paths {
         };
         /** Resolve effective feature module entitlements for active tenant (ADR-022) */
         get: operations["getTenantEntitlements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List departments */
+        get: operations["listHrDepartments"];
+        put?: never;
+        /** Create department */
+        post: operations["createHrDepartment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/departments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft-delete department */
+        delete: operations["deleteHrDepartment"];
+        options?: never;
+        head?: never;
+        /** Update department */
+        patch: operations["updateHrDepartment"];
+        trace?: never;
+    };
+    "/hr/positions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List job positions */
+        get: operations["listHrPositions"];
+        put?: never;
+        /** Create job position */
+        post: operations["createHrPosition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/positions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft-delete job position (409 if used by active employee) */
+        delete: operations["deleteHrPosition"];
+        options?: never;
+        head?: never;
+        /** Update job position */
+        patch: operations["updateHrPosition"];
+        trace?: never;
+    };
+    "/hr/shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List work shift templates */
+        get: operations["listHrShifts"];
+        put?: never;
+        /** Create work shift template */
+        post: operations["createHrShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/shifts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft-delete work shift template (409 if used in future schedule) */
+        delete: operations["deleteHrShift"];
+        options?: never;
+        head?: never;
+        /** Update work shift template */
+        patch: operations["updateHrShift"];
+        trace?: never;
+    };
+    "/hr/holidays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List national and tenant holidays */
+        get: operations["listHrHolidays"];
+        put?: never;
+        /** Create tenant custom holiday */
+        post: operations["createHrHoliday"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/holidays/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete tenant custom holiday (403 for national holiday) */
+        delete: operations["deleteHrHoliday"];
+        options?: never;
+        head?: never;
+        /** Update tenant custom holiday (403 for national holiday) */
+        patch: operations["updateHrHoliday"];
+        trace?: never;
+    };
+    "/hr/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List employees (OWNER / HR_ADMIN only) */
+        get: operations["listHrEmployees"];
+        put?: never;
+        /** Create employee with AES-256-GCM encrypted PII */
+        post: operations["createHrEmployee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/employees/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get employee detail */
+        get: operations["getHrEmployee"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update employee (anti-silent-reset) */
+        patch: operations["updateHrEmployee"];
+        trace?: never;
+    };
+    "/hr/employees/{id}/rotate-qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Issue one-time employee kiosk QR token */
+        post: operations["rotateHrEmployeeQr"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/kiosk-devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List outlet kiosk devices */
+        get: operations["listHrKioskDevices"];
+        put?: never;
+        /** Register scoped outlet kiosk device (returns raw token once) */
+        post: operations["createHrKioskDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/kiosk-devices/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke outlet kiosk device token immediately */
+        post: operations["revokeHrKioskDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List employee schedules */
+        get: operations["listHrSchedules"];
+        put?: never;
+        /** Upsert employee shift schedule */
+        post: operations["upsertHrSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/schedules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete schedule entry (409 if attendance log exists) */
+        delete: operations["deleteHrSchedule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List attendance logs */
+        get: operations["listHrAttendance"];
+        put?: never;
+        /** Record supervisor manual attendance adjustment */
+        post: operations["recordHrManualAttendance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/attendance/{id}/selfie-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get signed private URL (<= 5 min) for attendance selfie */
+        get: operations["getHrAttendanceSelfieUrl"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/kiosk/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scoped zero-PII daily schedule for kiosk device token */
+        get: operations["getHrKioskSchedule"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/kiosk/selfie-upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Presigned private MinIO upload URL for attendance selfie */
+        post: operations["createHrKioskSelfieUploadUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/kiosk/clock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** PIN/QR verified kiosk clock-in or clock-out with mandatory selfie */
+        post: operations["postHrKioskClock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/leave-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List leave types (HR FULL) */
+        get: operations["listHrLeaveTypes"];
+        put?: never;
+        /** Create leave type */
+        post: operations["createHrLeaveType"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/leave-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft-delete leave type (409 if used) */
+        delete: operations["deleteHrLeaveType"];
+        options?: never;
+        head?: never;
+        /** Update leave type */
+        patch: operations["updateHrLeaveType"];
+        trace?: never;
+    };
+    "/hr/leave-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List leave requests */
+        get: operations["listHrLeaveRequests"];
+        put?: never;
+        /** Create leave request */
+        post: operations["createHrLeaveRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/leave-requests/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve, reject, or cancel leave request (409 on illegal FSM jump) */
+        post: operations["decideHrLeaveRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/overtime-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List overtime requests */
+        get: operations["listHrOvertimeRequests"];
+        put?: never;
+        /** Create overtime request */
+        post: operations["createHrOvertimeRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/overtime-requests/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve or reject overtime request */
+        post: operations["decideHrOvertimeRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/cash-advances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List employee cash advances (Kasbon) */
+        get: operations["listHrCashAdvances"];
+        put?: never;
+        /** Create cash advance request */
+        post: operations["createHrCashAdvance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/cash-advances/{id}/disburse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Disburse cash advance as receivable (EMPLOYEE_CASH_ADVANCE) */
+        post: operations["disburseHrCashAdvance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List configurable BPJS and salary components */
+        get: operations["listHrPayrollComponents"];
+        put?: never;
+        /** Create payroll component */
+        post: operations["createHrPayrollComponent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-components/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update payroll component (anti-silent-reset) */
+        patch: operations["updateHrPayrollComponent"];
+        trace?: never;
+    };
+    "/hr/tax-ter-brackets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List PP 58/2023 TER brackets (national + tenant overrides) */
+        get: operations["listHrTaxTerBrackets"];
+        put?: never;
+        /** Create tenant custom TER bracket */
+        post: operations["createHrTaxTerBracket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/tax-ter-brackets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Close effective_to on tenant custom TER bracket (403 on national rows) */
+        patch: operations["updateHrTaxTerBracket"];
+        trace?: never;
+    };
+    "/hr/payroll-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List payroll runs */
+        get: operations["listHrPayrollRuns"];
+        put?: never;
+        /** Calculate and create DRAFT payroll run */
+        post: operations["createHrPayrollRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get payroll run detail and line items */
+        get: operations["getHrPayrollRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-runs/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve DRAFT payroll run and freeze posting_mode_snapshot */
+        post: operations["approveHrPayrollRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-runs/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay APPROVED payroll run (append-only, deducts cash advances) */
+        post: operations["payHrPayrollRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-runs/{id}/adjustment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create ADJUSTMENT run referencing a PAID payroll run */
+        post: operations["createHrAdjustmentRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hr/payroll-items/{id}/payslip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download PDF 1.4 payslip for one payroll item */
+        get: operations["downloadHrPayslipPdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/provision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Provision default bakery CoA and 16 canonical mapping rules */
+        post: operations["provisionFinanceGlCoa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/coa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Chart of Accounts */
+        get: operations["listFinanceGlCoa"];
+        put?: never;
+        /** Create account */
+        post: operations["createFinanceGlAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/coa/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update CoA account name, parent, or active flag */
+        patch: operations["updateFinanceGlAccount"];
+        trace?: never;
+    };
+    "/finance/gl/accounts/{id}/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Drill-down posted journal lines for a single CoA account */
+        get: operations["getFinanceGlAccountLedger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List 16 event mapping rules */
+        get: operations["listFinanceGlMappings"];
+        put?: never;
+        /** Upsert event mapping rule */
+        post: operations["upsertFinanceGlMapping"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List fiscal periods */
+        get: operations["listFinanceGlPeriods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/periods/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close fiscal period (blocks future postings with 409 PERIOD_CLOSED) */
+        post: operations["closeFinanceGlPeriod"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/cutover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get LITE to FULL opening balance cutover summary */
+        get: operations["getFinanceGlCutover"];
+        put?: never;
+        /** Activate GL cutover with balanced opening journal */
+        post: operations["activateFinanceGlCutover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/journals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List journal entries with lines */
+        get: operations["listFinanceGlJournals"];
+        put?: never;
+        /** Create balanced business journal entry (PRIBADI strictly forbidden) */
+        post: operations["createFinanceGlJournal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/journals/{id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create reversing journal entry (append-only) */
+        post: operations["reverseFinanceGlJournal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/trial-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compute trial balance from POSTED/REVERSED journal lines */
+        get: operations["getFinanceGlTrialBalance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/inventory-reconciliation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reconcile inventory_lots value vs GL account 1300 */
+        get: operations["getFinanceGlInventoryReconciliation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/depreciations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List asset depreciation runs */
+        get: operations["listFinanceGlDepreciations"];
+        put?: never;
+        /** Run monthly straight-line depreciation for CapEx assets */
+        post: operations["runFinanceGlDepreciation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/recurring-expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List recurring expenses */
+        get: operations["listFinanceGlRecurringExpenses"];
+        put?: never;
+        /** Create recurring expense */
+        post: operations["createFinanceGlRecurringExpense"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/recurring-expenses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft-delete recurring expense */
+        delete: operations["deleteFinanceGlRecurringExpense"];
+        options?: never;
+        head?: never;
+        /** Update recurring expense */
+        patch: operations["updateFinanceGlRecurringExpense"];
+        trace?: never;
+    };
+    "/finance/gl/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List B2B customer receivables */
+        get: operations["listFinanceGlReceivables"];
+        put?: never;
+        /** Create B2B customer receivable */
+        post: operations["createFinanceGlReceivable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/gl/receivables/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update receivable due date or notes (409 when PAID/WRITTEN_OFF) */
+        patch: operations["updateFinanceGlReceivable"];
+        trace?: never;
+    };
+    "/finance/gl/receivables/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record payment on B2B receivable */
+        post: operations["payFinanceGlReceivable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/reconciliation/settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List gateway clearing settlements */
+        get: operations["listFinanceGatewaySettlements"];
+        put?: never;
+        /** Record gateway settlement with payments, refunds, fees, and variance */
+        post: operations["createFinanceGatewaySettlement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/finance/reconciliation/settlements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get gateway settlement detail with clearing line items */
+        get: operations["getFinanceGatewaySettlementDetail"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2862,6 +3895,127 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/reports/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Laporan penjualan, kanal, SKU teratas, dan daily_metric_rollups */
+        get: operations["getSalesReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reports/inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Laporan saldo stok, lot H-7/expired, dan waste write-off */
+        get: operations["getInventoryReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reports/hr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Laporan absensi, lembur, dan ringkasan payroll SDM */
+        get: operations["getHrReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reports/rollups/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Segarkan cache daily_metric_rollups dari data transaksi aktual */
+        post: operations["refreshDailyMetricRollups"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reports/schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daftar jadwal laporan tautan aman (tanpa lampiran sensitif) */
+        get: operations["listReportSchedules"];
+        put?: never;
+        /** Tambah jadwal laporan tautan aman (Reporting FULL) */
+        post: operations["createReportSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reports/schedules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Hapus jadwal laporan aman */
+        delete: operations["deleteReportSchedule"];
+        options?: never;
+        head?: never;
+        /** Perbarui jadwal laporan aman (termasuk pause/resume is_active) */
+        patch: operations["updateReportSchedule"];
+        trace?: never;
+    };
+    "/exports/{job_id}/signed-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pre-signed download URL (<= 5 menit) untuk PDF async yang sudah COMPLETED */
+        get: operations["getExportSignedUrl"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3034,7 +4188,17 @@ export interface components {
         SubscriptionPlanDto: components["schemas"]["CreateSubscriptionPlanRequest"] & {
             /** Format: uuid */
             id: string;
+            max_monthly_transactions: number;
             is_active: boolean;
+        };
+        UpdateSubscriptionPlanRequest: {
+            name?: string;
+            max_outlets?: number;
+            max_users?: number;
+            max_monthly_transactions?: number;
+            monthly_price?: components["schemas"]["DecimalString"];
+            annual_price?: components["schemas"]["DecimalString"];
+            is_active?: boolean;
         };
         SubscriptionPlanEnvelope: {
             /** @constant */
@@ -6238,6 +7402,1268 @@ export interface components {
             message: string;
             data: components["schemas"]["TenantEntitlementsOverviewDto"];
         };
+        DepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            is_active: boolean;
+        };
+        UpsertDepartmentRequest: {
+            code: string;
+            name: string;
+            is_active?: boolean | null;
+        };
+        JobPositionDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            department_id: string;
+            department_name?: string | null;
+            code: string;
+            name: string;
+            is_active: boolean;
+        };
+        UpsertJobPositionRequest: {
+            /** Format: uuid */
+            department_id: string;
+            code: string;
+            name: string;
+            is_active?: boolean | null;
+        };
+        WorkShiftTemplateDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            start_time: string;
+            end_time: string;
+            crosses_midnight: boolean;
+            grace_minutes_late: number;
+            break_minutes: number;
+            is_active: boolean;
+        };
+        UpsertWorkShiftTemplateRequest: {
+            code: string;
+            name: string;
+            start_time: string;
+            end_time: string;
+            crosses_midnight?: boolean;
+            grace_minutes_late?: number;
+            break_minutes?: number;
+            is_active?: boolean | null;
+        };
+        PublicHolidayDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            tenant_id?: string | null;
+            /** Format: date */
+            holiday_date: string;
+            name: string;
+            is_national: boolean;
+        };
+        CreatePublicHolidayRequest: {
+            /** Format: date */
+            holiday_date: string;
+            name: string;
+        };
+        EmployeeDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            home_outlet_id?: string | null;
+            /** Format: uuid */
+            cost_center_outlet_id?: string | null;
+            /** Format: uuid */
+            department_id: string;
+            department_name?: string | null;
+            /** Format: uuid */
+            job_position_id: string;
+            job_position_name?: string | null;
+            employee_code: string;
+            full_name: string;
+            /** @enum {string} */
+            employment_status: "ACTIVE" | "RESIGNED" | "INACTIVE";
+            /** Format: date */
+            joined_date: string;
+            /** Format: date */
+            resigned_date?: string | null;
+            ptkp_status: string;
+            base_salary: string;
+            nik_hint?: string | null;
+            npwp_hint?: string | null;
+            bank_account_hint?: string | null;
+            has_kiosk_pin: boolean;
+            has_kiosk_qr: boolean;
+            /** Format: date-time */
+            pin_locked_until?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CreateEmployeeRequest: {
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            home_outlet_id?: string | null;
+            /** Format: uuid */
+            cost_center_outlet_id?: string | null;
+            /** Format: uuid */
+            department_id: string;
+            /** Format: uuid */
+            job_position_id: string;
+            employee_code: string;
+            full_name: string;
+            employment_status?: string | null;
+            /** Format: date */
+            joined_date: string;
+            ptkp_status?: string | null;
+            base_salary?: string | null;
+            nik?: string | null;
+            npwp?: string | null;
+            bank_account?: string | null;
+            kiosk_pin?: string | null;
+        };
+        UpdateEmployeeRequest: {
+            /** Format: uuid */
+            home_outlet_id?: string | null;
+            clear_home_outlet?: boolean | null;
+            /** Format: uuid */
+            cost_center_outlet_id?: string | null;
+            clear_cost_center_outlet?: boolean | null;
+            /** Format: uuid */
+            department_id?: string | null;
+            /** Format: uuid */
+            job_position_id?: string | null;
+            full_name?: string | null;
+            employment_status?: string | null;
+            /** Format: date */
+            resigned_date?: string | null;
+            ptkp_status?: string | null;
+            base_salary?: string | null;
+            nik?: string | null;
+            npwp?: string | null;
+            bank_account?: string | null;
+            kiosk_pin?: string | null;
+        };
+        EmployeeQrTokenDto: {
+            /** Format: uuid */
+            employee_id: string;
+            qr_token_once: string;
+        };
+        KioskDeviceDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            outlet_id: string;
+            outlet_name?: string | null;
+            device_name: string;
+            /** Format: date-time */
+            last_seen_at?: string | null;
+            is_active: boolean;
+            /** Format: date-time */
+            revoked_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        KioskDeviceCreatedDto: {
+            device: components["schemas"]["KioskDeviceDto"];
+            kiosk_token_once: string;
+        };
+        CreateKioskDeviceRequest: {
+            /** Format: uuid */
+            outlet_id: string;
+            device_name: string;
+        };
+        EmployeeScheduleDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: uuid */
+            outlet_id: string;
+            /** Format: uuid */
+            shift_template_id: string;
+            shift_name: string;
+            start_time: string;
+            end_time: string;
+            crosses_midnight: boolean;
+            /** Format: date */
+            work_date: string;
+            notes?: string | null;
+        };
+        UpsertEmployeeScheduleRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** Format: uuid */
+            outlet_id: string;
+            /** Format: uuid */
+            shift_template_id: string;
+            /** Format: date */
+            work_date: string;
+            notes?: string | null;
+        };
+        AttendanceLogDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: uuid */
+            scheduled_outlet_id?: string | null;
+            /** Format: uuid */
+            actual_clock_in_outlet_id?: string | null;
+            /** Format: date */
+            shift_work_date: string;
+            /** Format: date-time */
+            clock_in_at?: string | null;
+            /** Format: date-time */
+            clock_out_at?: string | null;
+            source: string;
+            /** Format: uuid */
+            selfie_asset_id?: string | null;
+            missing_clockout: boolean;
+            late_minutes: number;
+            notes?: string | null;
+        };
+        ManualAttendanceRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** Format: uuid */
+            outlet_id: string;
+            /** Format: date */
+            shift_work_date: string;
+            /** Format: date-time */
+            clock_in_at?: string | null;
+            /** Format: date-time */
+            clock_out_at?: string | null;
+            missing_clockout?: boolean | null;
+            late_minutes?: number | null;
+            notes?: string | null;
+        };
+        KioskScheduleEntryDto: {
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            full_name: string;
+            shift_name: string;
+            start_time: string;
+            end_time: string;
+            crosses_midnight: boolean;
+            /** Format: date */
+            work_date: string;
+            already_clocked_in: boolean;
+            already_clocked_out: boolean;
+        };
+        KioskSelfieUploadRequest: {
+            ext: string;
+            mime_type: string;
+        };
+        KioskClockRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** @enum {string} */
+            action: "CLOCK_IN" | "CLOCK_OUT";
+            /** @enum {string} */
+            auth_method: "KIOSK_PIN" | "KIOSK_QR";
+            pin_or_qr: string;
+            /** Format: uuid */
+            selfie_asset_id: string;
+            notes?: string | null;
+        };
+        KioskClockResultDto: {
+            /** Format: uuid */
+            attendance_log_id: string;
+            action: string;
+            /** Format: date */
+            shift_work_date: string;
+            late_minutes: number;
+            /** Format: date-time */
+            recorded_at: string;
+        };
+        DepartmentEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["DepartmentDto"];
+        };
+        DepartmentListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["DepartmentDto"][];
+        };
+        JobPositionEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["JobPositionDto"];
+        };
+        JobPositionListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["JobPositionDto"][];
+        };
+        WorkShiftTemplateEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["WorkShiftTemplateDto"];
+        };
+        WorkShiftTemplateListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["WorkShiftTemplateDto"][];
+        };
+        PublicHolidayEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PublicHolidayDto"];
+        };
+        PublicHolidayListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PublicHolidayDto"][];
+        };
+        EmployeeEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["EmployeeDto"];
+        };
+        EmployeeListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["EmployeeDto"][];
+            meta: components["schemas"]["PaginatedMeta"];
+        };
+        EmployeeQrTokenEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["EmployeeQrTokenDto"];
+        };
+        KioskDeviceListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["KioskDeviceDto"][];
+        };
+        KioskDeviceCreatedEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["KioskDeviceCreatedDto"];
+        };
+        EmployeeScheduleListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["EmployeeScheduleDto"][];
+        };
+        AttendanceLogListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["AttendanceLogDto"][];
+        };
+        KioskScheduleEntryListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["KioskScheduleEntryDto"][];
+        };
+        KioskClockResultEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["KioskClockResultDto"];
+        };
+        HrIdEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: {
+                /** Format: uuid */
+                id: string;
+            };
+        };
+        LeaveTypeDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            is_paid: boolean;
+            annual_quota_days: number;
+            is_active: boolean;
+        };
+        CreateLeaveTypeRequest: {
+            code: string;
+            name: string;
+            is_paid?: boolean;
+            annual_quota_days?: number;
+        };
+        LeaveRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: uuid */
+            leave_type_id: string;
+            leave_type_name: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            total_days: string;
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED";
+            reason?: string | null;
+            /** Format: uuid */
+            attachment_asset_id?: string | null;
+            /** Format: date-time */
+            approved_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CreateLeaveRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** Format: uuid */
+            leave_type_id: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            total_days: string;
+            reason?: string | null;
+            /** Format: uuid */
+            attachment_asset_id?: string | null;
+        };
+        RequestDecisionInput: {
+            status: string;
+            notes?: string | null;
+        };
+        OvertimeRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: date */
+            work_date: string;
+            hours: string;
+            multiplier: string;
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED";
+            notes?: string | null;
+            /** Format: date-time */
+            approved_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CreateOvertimeRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** Format: date */
+            work_date: string;
+            hours: string;
+            multiplier?: string | null;
+            notes?: string | null;
+        };
+        CashAdvanceDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            amount: string;
+            remaining_balance: string;
+            installment_amount: string;
+            /** Format: date */
+            disbursed_at?: string | null;
+            /** @enum {string} */
+            status: "PENDING" | "DISBURSED" | "REPAID" | "CANCELLED";
+            notes?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CreateCashAdvanceRequest: {
+            /** Format: uuid */
+            employee_id: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            amount: string;
+            installment_amount: string;
+            notes?: string | null;
+            idempotency_key: string;
+        };
+        PayrollComponentDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            /** @enum {string} */
+            component_type: "EARNING" | "DEDUCTION" | "COMPANY_CONTRIBUTION";
+            is_taxable: boolean;
+            is_jht_or_jp_deduction: boolean;
+            rate_percent?: string | null;
+            fixed_amount?: string | null;
+            wage_cap_amount?: string | null;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            is_active: boolean;
+        };
+        CreatePayrollComponentRequest: {
+            code: string;
+            name: string;
+            component_type: string;
+            is_taxable?: boolean;
+            is_jht_or_jp_deduction?: boolean;
+            rate_percent?: string | null;
+            fixed_amount?: string | null;
+            wage_cap_amount?: string | null;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        UpdatePayrollComponentRequest: {
+            name?: string | null;
+            is_taxable?: boolean | null;
+            is_jht_or_jp_deduction?: boolean | null;
+            rate_percent?: string | null;
+            fixed_amount?: string | null;
+            wage_cap_amount?: string | null;
+            /** Format: date */
+            effective_to?: string | null;
+            is_active?: boolean | null;
+        };
+        TaxTerBracketDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            tenant_id?: string | null;
+            /** @enum {string} */
+            ter_category: "A" | "B" | "C";
+            gross_min: string;
+            gross_max?: string | null;
+            rate_percent: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        CreateTaxTerBracketRequest: {
+            ter_category: string;
+            gross_min: string;
+            gross_max?: string | null;
+            rate_percent: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        PayrollRunDto: {
+            /** Format: uuid */
+            id: string;
+            period_year: number;
+            period_month: number;
+            /** @enum {string} */
+            run_kind: "REGULAR" | "ADJUSTMENT";
+            /** Format: uuid */
+            adjustment_of_run_id?: string | null;
+            /** @enum {string} */
+            status: "DRAFT" | "APPROVED" | "PAID";
+            /** @enum {string} */
+            posting_mode_snapshot: "NONE" | "CASH_LEDGER" | "DOUBLE_ENTRY_GL";
+            total_gross: string;
+            total_deductions: string;
+            total_company_contributions: string;
+            total_net_pay: string;
+            notes?: string | null;
+            /** Format: date-time */
+            approved_at?: string | null;
+            /** Format: date-time */
+            paid_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        PayrollItemDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            payroll_run_id: string;
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            employee_name: string;
+            /** Format: uuid */
+            cost_center_outlet_id?: string | null;
+            base_salary_snapshot: string;
+            overtime_pay: string;
+            other_earnings: string;
+            gross_pay: string;
+            bpjs_company: string;
+            bpjs_employee: string;
+            pph21_ter: string;
+            cash_advance_deduction: string;
+            other_deductions: string;
+            net_pay: string;
+            is_true_up_period: boolean;
+            tax_method: string;
+            applied_ter_rate: string;
+            breakdown_json: {
+                [key: string]: unknown;
+            }[];
+        };
+        PayrollRunDetailDto: {
+            run: components["schemas"]["PayrollRunDto"];
+            items: components["schemas"]["PayrollItemDto"][];
+        };
+        CreatePayrollRunRequest: {
+            period_year: number;
+            period_month: number;
+            notes?: string | null;
+            idempotency_key: string;
+        };
+        CreateAdjustmentRunRequest: {
+            notes: string;
+            idempotency_key: string;
+        };
+        LeaveTypeEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["LeaveTypeDto"];
+        };
+        LeaveTypeListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["LeaveTypeDto"][];
+        };
+        LeaveRequestListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["LeaveRequestDto"][];
+        };
+        OvertimeRequestListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["OvertimeRequestDto"][];
+        };
+        CashAdvanceListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["CashAdvanceDto"][];
+        };
+        PayrollComponentEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PayrollComponentDto"];
+        };
+        PayrollComponentListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PayrollComponentDto"][];
+        };
+        TaxTerBracketEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["TaxTerBracketDto"];
+        };
+        TaxTerBracketListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["TaxTerBracketDto"][];
+        };
+        PayrollRunEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PayrollRunDto"];
+        };
+        PayrollRunListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PayrollRunDto"][];
+        };
+        PayrollRunDetailEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["PayrollRunDetailDto"];
+        };
+        ChartOfAccountDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            account_type: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            normal_balance: string;
+            is_system_account: boolean;
+            is_active: boolean;
+        };
+        CreateAccountRequest: {
+            code: string;
+            name: string;
+            account_type: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            normal_balance: string;
+        };
+        AccountMappingRuleDto: {
+            /** Format: uuid */
+            id: string;
+            event_type: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            /** Format: uuid */
+            debit_account_id: string;
+            debit_account_code: string;
+            debit_account_name: string;
+            /** Format: uuid */
+            credit_account_id: string;
+            credit_account_code: string;
+            credit_account_name: string;
+        };
+        UpsertMappingRuleRequest: {
+            event_type: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            /** Format: uuid */
+            debit_account_id: string;
+            /** Format: uuid */
+            credit_account_id: string;
+        };
+        FiscalPeriodDto: {
+            /** Format: uuid */
+            id: string;
+            period_year: number;
+            period_month: number;
+            status: string;
+            gl_cutover_status: string;
+            /** Format: date */
+            gl_cutover_date?: string | null;
+            /** Format: date-time */
+            closed_at?: string | null;
+        };
+        CutoverSummaryDto: {
+            gl_cutover_status: string;
+            inventory_lots_value: string;
+            capex_assets_cost: string;
+            unpaid_tempo_po_amount: string;
+            active_cash_advances: string;
+            unsettled_gateway_amount: string;
+        };
+        ActivateCutoverRequest: {
+            period_year: number;
+            period_month: number;
+            /** Format: date */
+            cutover_date: string;
+            opening_cash_balance: string;
+            idempotency_key: string;
+        };
+        JournalLineInputDto: {
+            /** Format: uuid */
+            account_id: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            debit: string;
+            credit: string;
+            memo?: string | null;
+        };
+        CreateJournalRequest: {
+            /** Format: date */
+            entry_date: string;
+            entry_source: string;
+            description: string;
+            post_immediately?: boolean;
+            idempotency_key: string;
+            lines: components["schemas"]["JournalLineInputDto"][];
+        };
+        JournalLineDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            account_id: string;
+            account_code: string;
+            account_name: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            debit: string;
+            credit: string;
+            memo?: string | null;
+        };
+        JournalEntryDto: {
+            /** Format: uuid */
+            id: string;
+            entry_no: string;
+            /** Format: date */
+            entry_date: string;
+            entry_source: string;
+            status: string;
+            /** Format: uuid */
+            reversal_of_entry_id?: string | null;
+            description: string;
+            /** Format: date-time */
+            posted_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            lines: components["schemas"]["JournalLineDto"][];
+        };
+        TrialBalanceRowDto: {
+            /** Format: uuid */
+            account_id: string;
+            code: string;
+            name: string;
+            account_type: string;
+            total_debit: string;
+            total_credit: string;
+            ending_balance: string;
+        };
+        InventoryGlReconciliationDto: {
+            inventory_lots_value: string;
+            gl_inventory_balance: string;
+            variance: string;
+        };
+        CustomerReceivableDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            customer_id: string;
+            customer_name: string;
+            invoice_no: string;
+            /** Format: date */
+            due_date: string;
+            total_amount: string;
+            paid_amount: string;
+            status: string;
+            notes?: string | null;
+        };
+        CreateReceivableRequest: {
+            /** Format: uuid */
+            customer_id: string;
+            /** Format: uuid */
+            order_id?: string | null;
+            invoice_no: string;
+            /** Format: date */
+            due_date: string;
+            total_amount: string;
+            notes?: string | null;
+        };
+        PayReceivableRequest: {
+            amount: string;
+        };
+        AssetDepreciationRunDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            capex_asset_id: string;
+            asset_name: string;
+            period_year: number;
+            period_month: number;
+            amount: string;
+            /** Format: uuid */
+            journal_entry_id?: string | null;
+        };
+        RunDepreciationRequest: {
+            period_year: number;
+            period_month: number;
+        };
+        RecurringExpenseDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            outlet_id?: string | null;
+            /** Format: uuid */
+            expense_category_id: string;
+            category_name: string;
+            name: string;
+            amount: string;
+            cadence: string;
+            /** Format: date */
+            next_run_date: string;
+            is_active: boolean;
+        };
+        CreateRecurringExpenseRequest: {
+            /** Format: uuid */
+            outlet_id?: string | null;
+            /** Format: uuid */
+            expense_category_id: string;
+            name: string;
+            amount: string;
+            cadence: string;
+            /** Format: date */
+            next_run_date: string;
+        };
+        SettlementItemInputDto: {
+            /** Format: uuid */
+            order_payment_id?: string | null;
+            item_kind: string;
+            gross_amount: string;
+            fee_amount: string;
+            ppn_fee_amount: string;
+            memo?: string | null;
+        };
+        CreateGatewaySettlementRequest: {
+            provider: string;
+            /** Format: date */
+            payout_date: string;
+            bank_reference: string;
+            net_received: string;
+            idempotency_key: string;
+            items: components["schemas"]["SettlementItemInputDto"][];
+        };
+        GatewaySettlementDto: {
+            /** Format: uuid */
+            id: string;
+            provider: string;
+            /** Format: date */
+            payout_date: string;
+            bank_reference: string;
+            gross_amount: string;
+            total_mdr_fee: string;
+            total_ppn_fee: string;
+            variance_amount: string;
+            net_received: string;
+            /** Format: uuid */
+            journal_entry_id?: string | null;
+            items_count: number;
+            /** Format: date-time */
+            created_at: string;
+        };
+        ChartOfAccountEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["ChartOfAccountDto"];
+        };
+        ChartOfAccountListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["ChartOfAccountDto"][];
+        };
+        AccountMappingRuleListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["AccountMappingRuleDto"][];
+        };
+        FiscalPeriodListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["FiscalPeriodDto"][];
+        };
+        CutoverSummaryEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["CutoverSummaryDto"];
+        };
+        JournalEntryListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["JournalEntryDto"][];
+        };
+        TrialBalanceListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["TrialBalanceRowDto"][];
+        };
+        InventoryGlReconciliationEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["InventoryGlReconciliationDto"];
+        };
+        AssetDepreciationRunListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["AssetDepreciationRunDto"][];
+        };
+        RecurringExpenseListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["RecurringExpenseDto"][];
+        };
+        CustomerReceivableListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["CustomerReceivableDto"][];
+        };
+        GatewaySettlementListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["GatewaySettlementDto"][];
+        };
+        SalesReportPointDto: {
+            /** Format: date */
+            metric_date: string;
+            orders_count: number;
+            gross_revenue: components["schemas"]["DecimalString"];
+            net_revenue: components["schemas"]["DecimalString"];
+            direct_cogs: components["schemas"]["DecimalString"];
+            waste_expense: components["schemas"]["DecimalString"];
+            gateway_fee: components["schemas"]["DecimalString"];
+        };
+        SalesChannelBreakdownDto: {
+            channel: string;
+            orders_count: number;
+            revenue: components["schemas"]["DecimalString"];
+        };
+        SalesTopSkuDto: {
+            sku_name: string;
+            qty_sold: components["schemas"]["DecimalString"];
+            revenue: components["schemas"]["DecimalString"];
+        };
+        SalesReportDto: {
+            /** Format: date */
+            date_from: string;
+            /** Format: date */
+            date_to: string;
+            total_orders: number;
+            gross_revenue: components["schemas"]["DecimalString"];
+            net_revenue: components["schemas"]["DecimalString"];
+            direct_cogs: components["schemas"]["DecimalString"];
+            total_gateway_fee: components["schemas"]["DecimalString"];
+            channels: components["schemas"]["SalesChannelBreakdownDto"][];
+            top_skus: components["schemas"]["SalesTopSkuDto"][];
+            daily_rollups: components["schemas"]["SalesReportPointDto"][];
+        };
+        InventoryExpiringLotDto: {
+            /** Format: uuid */
+            lot_id: string;
+            lot_code: string;
+            item_name: string;
+            outlet_code: string;
+            /** Format: date */
+            expiry_date?: string | null;
+            qty_remaining: components["schemas"]["DecimalString"];
+            remaining_value: components["schemas"]["DecimalString"];
+            status_tag: string;
+        };
+        InventoryReportDto: {
+            active_lots_count: number;
+            total_stock_value: components["schemas"]["DecimalString"];
+            expiring_soon_count: number;
+            expired_pending_count: number;
+            waste_writeoff_total: components["schemas"]["DecimalString"];
+            lots_attention: components["schemas"]["InventoryExpiringLotDto"][];
+        };
+        HrReportRowDto: {
+            /** Format: uuid */
+            employee_id: string;
+            employee_code: string;
+            full_name: string;
+            outlet_label: string;
+            present_days: number;
+            late_days: number;
+            overtime_minutes: number;
+            missing_clockouts: number;
+        };
+        HrReportDto: {
+            /** Format: date */
+            date_from: string;
+            /** Format: date */
+            date_to: string;
+            active_employees: number;
+            total_attendance_logs: number;
+            total_overtime_minutes: number;
+            active_cash_advances: components["schemas"]["DecimalString"];
+            latest_payroll_net?: components["schemas"]["DecimalString"] | null;
+            payroll_included: boolean;
+            rows: components["schemas"]["HrReportRowDto"][];
+        };
+        ReportScheduleDto: {
+            /** Format: uuid */
+            id: string;
+            report_type: string;
+            export_format: string;
+            cadence: string;
+            channel: string;
+            recipient_target: string;
+            filter_params: Record<string, never>;
+            /** Format: date-time */
+            last_run_at?: string | null;
+            /** Format: date-time */
+            next_run_at?: string | null;
+            is_active: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CreateReportScheduleRequest: {
+            report_type: string;
+            export_format: string;
+            cadence: string;
+            channel: string;
+            recipient_target: string;
+            filter_params?: Record<string, never>;
+        };
+        UpdateReportScheduleRequest: {
+            report_type?: string;
+            export_format?: string;
+            cadence?: string;
+            channel?: string;
+            recipient_target?: string;
+            is_active?: boolean;
+        };
+        UpdateAccountRequest: {
+            name?: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            clear_parent?: boolean;
+            is_active?: boolean;
+        };
+        UpdateRecurringExpenseRequest: {
+            /** Format: uuid */
+            outlet_id?: string | null;
+            clear_outlet?: boolean;
+            /** Format: uuid */
+            expense_category_id?: string;
+            name?: string;
+            amount?: components["schemas"]["DecimalString"];
+            /** @enum {string} */
+            cadence?: "MONTHLY" | "QUARTERLY" | "YEARLY";
+            /** Format: date */
+            next_run_date?: string;
+            is_active?: boolean;
+        };
+        UpdateReceivableRequest: {
+            /** Format: date */
+            due_date?: string;
+            notes?: string | null;
+            clear_notes?: boolean;
+        };
+        AccountLedgerLineDto: {
+            /** Format: uuid */
+            line_id: string;
+            /** Format: uuid */
+            journal_entry_id: string;
+            entry_no: string;
+            /** Format: date */
+            entry_date: string;
+            entry_source: string;
+            status: string;
+            description: string;
+            debit: components["schemas"]["DecimalString"];
+            credit: components["schemas"]["DecimalString"];
+            memo?: string | null;
+        };
+        AccountLedgerListEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["AccountLedgerLineDto"][];
+            meta: components["schemas"]["PaginatedMeta"];
+        };
+        GatewaySettlementItemDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            order_payment_id?: string | null;
+            item_kind: string;
+            gross_amount: components["schemas"]["DecimalString"];
+            fee_amount: components["schemas"]["DecimalString"];
+            ppn_fee_amount: components["schemas"]["DecimalString"];
+            memo?: string | null;
+        };
+        GatewaySettlementDetailDto: {
+            /** Format: uuid */
+            id: string;
+            provider: string;
+            /** Format: date */
+            payout_date: string;
+            bank_reference: string;
+            gross_amount: components["schemas"]["DecimalString"];
+            total_mdr_fee: components["schemas"]["DecimalString"];
+            total_ppn_fee: components["schemas"]["DecimalString"];
+            variance_amount: components["schemas"]["DecimalString"];
+            net_received: components["schemas"]["DecimalString"];
+            /** Format: uuid */
+            journal_entry_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            items: components["schemas"]["GatewaySettlementItemDto"][];
+        };
+        GatewaySettlementDetailEnvelope: {
+            /** @constant */
+            success: true;
+            message: string;
+            data: components["schemas"]["GatewaySettlementDetailDto"];
+        };
+        UpdateDepartmentRequest: {
+            name?: string;
+            is_active?: boolean;
+        };
+        UpdateJobPositionRequest: {
+            /** Format: uuid */
+            department_id?: string;
+            name?: string;
+            is_active?: boolean;
+        };
+        UpdateWorkShiftTemplateRequest: {
+            name?: string;
+            start_time?: string;
+            end_time?: string;
+            crosses_midnight?: boolean;
+            grace_minutes_late?: number;
+            break_minutes?: number;
+            is_active?: boolean;
+        };
+        UpdatePublicHolidayRequest: {
+            /** Format: date */
+            holiday_date?: string;
+            name?: string;
+        };
+        UpdateLeaveTypeRequest: {
+            name?: string;
+            is_paid?: boolean;
+            annual_quota_days?: number;
+            is_active?: boolean;
+        };
+        UpdateTaxTerBracketRequest: {
+            /** Format: date */
+            effective_to?: string | null;
+            clear_effective_to?: boolean;
+        };
     };
     responses: {
         /** @description Sesi aktif */
@@ -6644,6 +9070,32 @@ export interface operations {
             };
         };
     };
+    adminUpdatePlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSubscriptionPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Paket diperbarui */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionPlanEnvelope"];
+                };
+            };
+        };
+    };
     adminListTenants: {
         parameters: {
             query?: {
@@ -6711,6 +9163,1831 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResolvedTenantEntitlementListEnvelope"];
+                };
+            };
+        };
+    };
+    listHrDepartments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Departments list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrDepartment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertDepartmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Department created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrDepartment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateHrDepartment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDepartmentRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrPositions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Positions list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobPositionListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrPosition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertJobPositionRequest"];
+            };
+        };
+        responses: {
+            /** @description Position created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobPositionEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrPosition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateHrPosition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateJobPositionRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrShifts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Shifts list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkShiftTemplateListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertWorkShiftTemplateRequest"];
+            };
+        };
+        responses: {
+            /** @description Shift created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkShiftTemplateEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateHrShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWorkShiftTemplateRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrHolidays: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Holidays list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicHolidayListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePublicHolidayRequest"];
+            };
+        };
+        responses: {
+            /** @description Holiday created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicHolidayEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateHrHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePublicHolidayRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrEmployees: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["PageParam"];
+                per_page?: components["parameters"]["PerPageParam"];
+                outlet_id?: string;
+                department_id?: string;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Employees list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEmployeeRequest"];
+            };
+        };
+        responses: {
+            /** @description Employee created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeEnvelope"];
+                };
+            };
+        };
+    };
+    getHrEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Employee detail */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeEnvelope"];
+                };
+            };
+        };
+    };
+    updateHrEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEmployeeRequest"];
+            };
+        };
+        responses: {
+            /** @description Employee updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeEnvelope"];
+                };
+            };
+        };
+    };
+    rotateHrEmployeeQr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description QR token issued */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeQrTokenEnvelope"];
+                };
+            };
+        };
+    };
+    listHrKioskDevices: {
+        parameters: {
+            query?: {
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kiosk devices list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KioskDeviceListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrKioskDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateKioskDeviceRequest"];
+            };
+        };
+        responses: {
+            /** @description Kiosk device created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KioskDeviceCreatedEnvelope"];
+                };
+            };
+        };
+    };
+    revokeHrKioskDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrSchedules: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Schedules list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeScheduleListEnvelope"];
+                };
+            };
+        };
+    };
+    upsertHrSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertEmployeeScheduleRequest"];
+            };
+        };
+        responses: {
+            /** @description Schedule saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrAttendance: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Attendance logs list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceLogListEnvelope"];
+                };
+            };
+        };
+    };
+    recordHrManualAttendance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualAttendanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Manual attendance saved */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    getHrAttendanceSelfieUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed URL */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedDownloadUrlEnvelope"];
+                };
+            };
+        };
+    };
+    getHrKioskSchedule: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Kiosk-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kiosk daily schedule */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KioskScheduleEntryListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrKioskSelfieUploadUrl: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Kiosk-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KioskSelfieUploadRequest"];
+            };
+        };
+        responses: {
+            /** @description Presigned selfie upload URL */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadUrlEnvelope"];
+                };
+            };
+        };
+    };
+    postHrKioskClock: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Kiosk-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KioskClockRequest"];
+            };
+        };
+        responses: {
+            /** @description Attendance recorded */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KioskClockResultEnvelope"];
+                };
+            };
+        };
+    };
+    listHrLeaveTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Leave types */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveTypeListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrLeaveType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLeaveTypeRequest"];
+            };
+        };
+        responses: {
+            /** @description Leave type created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveTypeEnvelope"];
+                };
+            };
+        };
+    };
+    deleteHrLeaveType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateHrLeaveType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLeaveTypeRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrLeaveRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Leave requests */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrLeaveRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLeaveRequest"];
+            };
+        };
+        responses: {
+            /** @description Leave request created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    decideHrLeaveRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestDecisionInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrOvertimeRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Overtime requests */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OvertimeRequestListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrOvertimeRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOvertimeRequest"];
+            };
+        };
+        responses: {
+            /** @description Overtime request created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    decideHrOvertimeRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestDecisionInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrCashAdvances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cash advances */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashAdvanceListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrCashAdvance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCashAdvanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Cash advance created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    disburseHrCashAdvance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrPayrollComponents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payroll components */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollComponentListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrPayrollComponent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePayrollComponentRequest"];
+            };
+        };
+        responses: {
+            /** @description Component created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollComponentEnvelope"];
+                };
+            };
+        };
+    };
+    updateHrPayrollComponent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePayrollComponentRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrTaxTerBrackets: {
+        parameters: {
+            query?: {
+                category?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description TER brackets */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxTerBracketListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrTaxTerBracket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTaxTerBracketRequest"];
+            };
+        };
+        responses: {
+            /** @description TER bracket created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxTerBracketEnvelope"];
+                };
+            };
+        };
+    };
+    updateHrTaxTerBracket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTaxTerBracketRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listHrPayrollRuns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payroll runs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunListEnvelope"];
+                };
+            };
+        };
+    };
+    createHrPayrollRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePayrollRunRequest"];
+            };
+        };
+        responses: {
+            /** @description Payroll draft calculated */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunDetailEnvelope"];
+                };
+            };
+        };
+    };
+    getHrPayrollRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payroll run detail */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunDetailEnvelope"];
+                };
+            };
+        };
+    };
+    approveHrPayrollRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payroll run approved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunEnvelope"];
+                };
+            };
+        };
+    };
+    payHrPayrollRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payroll run paid */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunEnvelope"];
+                };
+            };
+        };
+    };
+    createHrAdjustmentRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAdjustmentRunRequest"];
+            };
+        };
+        responses: {
+            /** @description Adjustment run created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollRunEnvelope"];
+                };
+            };
+        };
+    };
+    downloadHrPayslipPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PDF payslip binary */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    provisionFinanceGlCoa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Provisioned */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listFinanceGlCoa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chart of accounts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartOfAccountListEnvelope"];
+                };
+            };
+        };
+    };
+    createFinanceGlAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description Account created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartOfAccountEnvelope"];
+                };
+            };
+        };
+    };
+    updateFinanceGlAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    getFinanceGlAccountLedger: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["PageParam"];
+                per_page?: components["parameters"]["PerPageParam"];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Account ledger lines */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountLedgerListEnvelope"];
+                };
+            };
+        };
+    };
+    listFinanceGlMappings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Mapping rules */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountMappingRuleListEnvelope"];
+                };
+            };
+        };
+    };
+    upsertFinanceGlMapping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertMappingRuleRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listFinanceGlPeriods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fiscal periods */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FiscalPeriodListEnvelope"];
+                };
+            };
+        };
+    };
+    closeFinanceGlPeriod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    getFinanceGlCutover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cutover summary */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CutoverSummaryEnvelope"];
+                };
+            };
+        };
+    };
+    activateFinanceGlCutover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivateCutoverRequest"];
+            };
+        };
+        responses: {
+            /** @description Cutover activated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listFinanceGlJournals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Journal entries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntryListEnvelope"];
+                };
+            };
+        };
+    };
+    createFinanceGlJournal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateJournalRequest"];
+            };
+        };
+        responses: {
+            /** @description Journal created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    reverseFinanceGlJournal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Reversal created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    getFinanceGlTrialBalance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Trial balance */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrialBalanceListEnvelope"];
+                };
+            };
+        };
+    };
+    getFinanceGlInventoryReconciliation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Inventory vs GL reconciliation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryGlReconciliationEnvelope"];
+                };
+            };
+        };
+    };
+    listFinanceGlDepreciations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Depreciation runs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetDepreciationRunListEnvelope"];
+                };
+            };
+        };
+    };
+    runFinanceGlDepreciation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunDepreciationRequest"];
+            };
+        };
+        responses: {
+            /** @description Depreciation executed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listFinanceGlRecurringExpenses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recurring expenses */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecurringExpenseListEnvelope"];
+                };
+            };
+        };
+    };
+    createFinanceGlRecurringExpense: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRecurringExpenseRequest"];
+            };
+        };
+        responses: {
+            /** @description Recurring expense created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    deleteFinanceGlRecurringExpense: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    updateFinanceGlRecurringExpense: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRecurringExpenseRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listFinanceGlReceivables: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Receivables */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerReceivableListEnvelope"];
+                };
+            };
+        };
+    };
+    createFinanceGlReceivable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReceivableRequest"];
+            };
+        };
+        responses: {
+            /** @description Receivable created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    updateFinanceGlReceivable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateReceivableRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    payFinanceGlReceivable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayReceivableRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AckOk"];
+        };
+    };
+    listFinanceGatewaySettlements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Gateway settlements */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewaySettlementListEnvelope"];
+                };
+            };
+        };
+    };
+    createFinanceGatewaySettlement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateGatewaySettlementRequest"];
+            };
+        };
+        responses: {
+            /** @description Settlement recorded */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HrIdEnvelope"];
+                };
+            };
+        };
+    };
+    getFinanceGatewaySettlementDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Settlement detail */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewaySettlementDetailEnvelope"];
                 };
             };
         };
@@ -11918,6 +16195,229 @@ export interface operations {
             header?: never;
             path: {
                 asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedDownloadUrlEnvelope"];
+                };
+            };
+        };
+    };
+    getSalesReport: {
+        parameters: {
+            query?: {
+                date_from?: string;
+                date_to?: string;
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success?: boolean;
+                        data?: components["schemas"]["SalesReportDto"];
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    getInventoryReport: {
+        parameters: {
+            query?: {
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success?: boolean;
+                        data?: components["schemas"]["InventoryReportDto"];
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    getHrReport: {
+        parameters: {
+            query?: {
+                date_from?: string;
+                date_to?: string;
+                outlet_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success?: boolean;
+                        data?: components["schemas"]["HrReportDto"];
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    refreshDailyMetricRollups: {
+        parameters: {
+            query?: {
+                date_from?: string;
+                date_to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    listReportSchedules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success?: boolean;
+                        data?: components["schemas"]["ReportScheduleDto"][];
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    createReportSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReportScheduleRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    deleteReportSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    updateReportSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateReportScheduleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    getExportSignedUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
             };
             cookie?: never;
         };
