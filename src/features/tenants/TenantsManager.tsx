@@ -13,6 +13,7 @@ import {
 } from "@craftelist/ui/primitives";
 import { platformRequest } from "@/lib/api-client";
 import { usePlatformSessionStore } from "@/stores/platform-session";
+import { TenantEntitlementDrawer } from "./TenantEntitlementDrawer";
 
 interface AdminTenant {
   id: string;
@@ -27,6 +28,8 @@ interface PlanOption {
   name: string;
 }
 
+type FeedbackState = { kind: "success" | "error"; text: string } | null;
+
 export function TenantsManager() {
   const qc = useQueryClient();
   const { accessToken, hydrate } = usePlatformSessionStore();
@@ -35,11 +38,12 @@ export function TenantsManager() {
   }, [hydrate]);
 
   const [selectedTenant, setSelectedTenant] = useState<AdminTenant | null>(null);
+  const [moduleTenant, setModuleTenant] = useState<AdminTenant | null>(null);
   const [planId, setPlanId] = useState("");
   const [billingMode, setBillingMode] = useState("INTERNAL_COMPED");
   const [status, setStatus] = useState("ACTIVE");
   const [reason, setReason] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackState>(null);
 
   const tenantsQuery = useQuery({
     queryKey: ["admin", "tenants", accessToken],
@@ -72,12 +76,17 @@ export function TenantsManager() {
       );
     },
     onSuccess: () => {
-      setFeedback("Override langganan berhasil disimpan.");
+      setFeedback({ kind: "success", text: "Override langganan berhasil disimpan." });
       setSelectedTenant(null);
       setReason("");
       void qc.invalidateQueries({ queryKey: ["admin", "tenants"] });
+      void qc.invalidateQueries({ queryKey: ["admin", "tenant-entitlements"] });
     },
-    onError: (err) => setFeedback(err instanceof Error ? err.message : "Override gagal."),
+    onError: (err) =>
+      setFeedback({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Override gagal.",
+      }),
   });
 
   if (!accessToken) {
@@ -98,7 +107,29 @@ export function TenantsManager() {
 
   return (
     <div className="space-y-4">
-      {feedback ? <p className="text-xs text-[var(--text-muted)]">{feedback}</p> : null}
+      {feedback ? (
+        <div
+          role={feedback.kind === "error" ? "alert" : "status"}
+          className={`rounded-xl border px-3 py-2 text-xs font-medium ${
+            feedback.kind === "error"
+              ? "border-[var(--danger)]/40 bg-[var(--danger)]/10 text-[var(--danger-fg)]"
+              : "border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success-fg)]"
+          }`}
+        >
+          {feedback.text}
+        </div>
+      ) : null}
+
+      {moduleTenant ? (
+        <TenantEntitlementDrawer
+          tenantId={moduleTenant.id}
+          tenantName={moduleTenant.business_name}
+          tenantSlug={moduleTenant.slug}
+          accessToken={accessToken}
+          onClose={() => setModuleTenant(null)}
+        />
+      ) : null}
+
       {tenantsQuery.isLoading ? (
         <SkeletonBlock className="h-32 w-full" />
       ) : tenantsQuery.isError ? (
@@ -108,7 +139,7 @@ export function TenantsManager() {
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {tenantsQuery.data.data.map((tenant) => (
-            <SurfaceCard key={tenant.id} className="space-y-2">
+            <SurfaceCard key={tenant.id} className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-semibold">{tenant.business_name}</h3>
@@ -119,14 +150,26 @@ export function TenantsManager() {
                   tone={tenant.status === "ACTIVE" ? "success" : tenant.status === "SUSPENDED" ? "danger" : "warning"}
                 />
               </div>
-              <ActionButton
-                onClick={() => {
-                  setSelectedTenant(tenant);
-                  if (!planId && plansQuery.data?.data[0]) setPlanId(plansQuery.data.data[0].id);
-                }}
-              >
-                Override Langganan
-              </ActionButton>
+              <div className="flex flex-wrap gap-2">
+                <ActionButton
+                  onClick={() => {
+                    setModuleTenant(null);
+                    setSelectedTenant(tenant);
+                    if (!planId && plansQuery.data?.data[0]) setPlanId(plansQuery.data.data[0].id);
+                  }}
+                >
+                  Override Langganan
+                </ActionButton>
+                <ActionButton
+                  variant={moduleTenant?.id === tenant.id ? "primary" : "secondary"}
+                  onClick={() => {
+                    setSelectedTenant(null);
+                    setModuleTenant(moduleTenant?.id === tenant.id ? null : tenant);
+                  }}
+                >
+                  {moduleTenant?.id === tenant.id ? "Tutup Modul" : "Kelola Modul"}
+                </ActionButton>
+              </div>
             </SurfaceCard>
           ))}
         </div>
@@ -138,20 +181,25 @@ export function TenantsManager() {
             <h2 className="font-semibold">
               Override Langganan: {selectedTenant.business_name}
             </h2>
-            <ActionButton onClick={() => setSelectedTenant(null)}>Tutup</ActionButton>
+            <ActionButton variant="secondary" onClick={() => setSelectedTenant(null)}>
+              Tutup
+            </ActionButton>
           </div>
+          {plansQuery.isError ? (
+            <ErrorState message={plansQuery.error.message} onRetry={() => void plansQuery.refetch()} />
+          ) : null}
           <div className="grid gap-2 md:grid-cols-2">
-            <select value={planId} onChange={(e) => setPlanId(e.target.value)} className="w-full rounded-lg border border-[var(--border-subtle)] px-3 py-2">
+            <select value={planId} onChange={(e) => setPlanId(e.target.value)} className="min-h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--text)]">
               {(plansQuery.data?.data ?? []).map((p) => (
                 <option key={p.id} value={p.id}>{p.name} ({p.code})</option>
               ))}
             </select>
-            <select value={billingMode} onChange={(e) => setBillingMode(e.target.value)} className="w-full rounded-lg border border-[var(--border-subtle)] px-3 py-2">
+            <select value={billingMode} onChange={(e) => setBillingMode(e.target.value)} className="min-h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--text)]">
               <option value="PAID">PAID</option>
               <option value="TRIAL">TRIAL</option>
               <option value="INTERNAL_COMPED">INTERNAL_COMPED</option>
             </select>
-            <select value={status} onChange={(e) => setStatus(e.target.value)} className="w-full rounded-lg border border-[var(--border-subtle)] px-3 py-2">
+            <select value={status} onChange={(e) => setStatus(e.target.value)} className="min-h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--text)]">
               <option value="ACTIVE">ACTIVE</option>
               <option value="TRIAL">TRIAL</option>
               <option value="GRACE_PERIOD">GRACE_PERIOD</option>
@@ -161,11 +209,11 @@ export function TenantsManager() {
               placeholder="Alasan override (minimal 5 karakter)"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border-subtle)] px-3 py-2"
+              className="min-h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--text)]"
             />
           </div>
           <ActionButton
-            disabled={overrideMutation.isPending || reason.trim().length < 5}
+            disabled={overrideMutation.isPending || reason.trim().length < 5 || !planId}
             onClick={() => overrideMutation.mutate()}
           >
             {overrideMutation.isPending ? "Menyimpan..." : "Simpan Override"}

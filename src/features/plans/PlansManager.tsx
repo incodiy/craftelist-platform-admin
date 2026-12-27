@@ -14,6 +14,7 @@ import {
 } from "@craftelist/ui/primitives";
 import { platformRequest } from "@/lib/api-client";
 import { usePlatformSessionStore } from "@/stores/platform-session";
+import { PlanEntitlementMatrix } from "./PlanEntitlementMatrix";
 
 interface PlanItem {
   id: string;
@@ -43,6 +44,7 @@ export function PlansManager() {
   const [monthlyPrice, setMonthlyPrice] = useState("99000");
   const [annualPrice, setAnnualPrice] = useState("990000");
   const [feedback, setFeedback] = useState<FeedbackState>(null);
+  const [selectedPlan, setSelectedPlan] = useState<PlanItem | null>(null);
 
   const plansQuery = useQuery({
     queryKey: ["admin", "plans", accessToken],
@@ -71,7 +73,10 @@ export function PlansManager() {
     onSuccess: () => {
       setCode("");
       setName("");
-      setFeedback({ kind: "success", text: "Paket langganan berhasil dibuat." });
+      setFeedback({
+        kind: "success",
+        text: "Paket langganan berhasil dibuat beserta entitlement default.",
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "plans"] });
     },
     onError: (err) =>
@@ -155,6 +160,16 @@ export function PlansManager() {
         </form>
       </SurfaceCard>
 
+      {selectedPlan ? (
+        <PlanEntitlementMatrix
+          planId={selectedPlan.id}
+          planName={selectedPlan.name}
+          planCode={selectedPlan.code}
+          accessToken={accessToken}
+          onClose={() => setSelectedPlan(null)}
+        />
+      ) : null}
+
       {plansQuery.isLoading ? (
         <SkeletonBlock className="h-32 w-full" />
       ) : plansQuery.isError ? (
@@ -180,6 +195,15 @@ export function PlansManager() {
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[var(--text-muted)]">Tahunan</span>
                 <MoneyText value={plan.annual_price} />
+              </div>
+              <div className="pt-2">
+                <ActionButton
+                  variant={selectedPlan?.id === plan.id ? "primary" : "secondary"}
+                  className="w-full"
+                  onClick={() => setSelectedPlan(selectedPlan?.id === plan.id ? null : plan)}
+                >
+                  {selectedPlan?.id === plan.id ? "Menutup Matriks Modul" : "Kelola Modul & Tier"}
+                </ActionButton>
               </div>
             </SurfaceCard>
           ))}
